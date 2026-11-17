@@ -1,0 +1,5 @@
+alias(
+    name = "scrut",
+    actual = "@scrut//:scrut",
+    visibility = ["//visibility:public"],
+)
