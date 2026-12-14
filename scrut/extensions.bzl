@@ -1,4 +1,4 @@
-_DEFAULT_VERSION = "0.5.0"
+_DEFAULT_VERSION = "0.5.2"
 
 _RELEASE_URL = "https://github.com/facebookincubator/scrut/releases/download/v{version}/scrut-v{version}-{platform}.{archive}"
 
@@ -6,31 +6,31 @@ _PLATFORMS = {
     "linux-aarch64": struct(
         archive = "tar.gz",
         binary = "scrut",
-        sha256 = "704cd54b42778dc85124739fdfaef75ac7cb1cf65c328a16f6e224c1b66021ba",
+        sha256 = "52421006f9ae0a4cf3776201bc24e65987b60d3fac892122a3e65f5a3f66fe5b",
         strip_prefix = "scrut-linux-aarch64",
     ),
     "linux-x86_64": struct(
         archive = "tar.gz",
         binary = "scrut",
-        sha256 = "5c373d077a73dc4a5d4b43f3474e0f443dc72fb42f89b312ef55f934e6e6ba15",
+        sha256 = "f3a03d2e59f8ed98d46facba50d14470f85ceb3d1ea30e990d3195895e516e36",
         strip_prefix = "scrut-linux-x86_64",
     ),
     "macos-aarch64": struct(
         archive = "tar.gz",
         binary = "scrut",
-        sha256 = "033c6a5ebf189f85169a8f4095ef26a5a9d023ceabb20454c1a48f00b2f2a509",
+        sha256 = "c06794f84f7695c9c0448093f17ed7c7b38074dee2d086aeae8f4e92fa3a120e",
         strip_prefix = "scrut-macos-aarch64",
     ),
     "macos-x86_64": struct(
         archive = "tar.gz",
         binary = "scrut",
-        sha256 = "c966c34f2cd9738d97e2de57ec89bb414ec1c3aba0a99794846c6a540fd83198",
+        sha256 = "d4c418727ddbe7430402e7eb71e0c8e00a6ed1fbf3c00c1987172c2acb8f963f",
         strip_prefix = "scrut-macos-x86_64",
     ),
     "windows-x86_64": struct(
         archive = "zip",
         binary = "scrut.exe",
-        sha256 = "3eb99edbf6ba3cf28208f1d0675b6bef5dbbb8ced3313bec35d4f978a828ef48",
+        sha256 = "a4d2a3e925dc21a97f60af4cdace5cfc7a671f9e1ce8488f3c64fc44108a5b76",
         strip_prefix = "scrut-windows-x86_64",
     ),
 }

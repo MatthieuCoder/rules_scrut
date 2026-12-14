@@ -3,7 +3,13 @@ module(
     version = "0.1.0",
 )
 
-bazel_dep(name = "rules_python", version = "2.5.0-rc4")
+bazel_dep(name = "rules_python", version = "2.5.2")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    configure_coverage_tool = True,
+    python_version = "3.13",
+)
 
 scrut = use_extension("//scrut:extensions.bzl", "scrut")
 scrut.binary()

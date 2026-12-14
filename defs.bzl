@@ -26,5 +26,6 @@ def scrut_test(name, src, data = [], scrut = _DEFAULT_SCRUT, **kwargs):
         data = [scrut, src] + data,
         deps = [_RUNFILES],
         legacy_create_init = 0,
+        python_version = "3.13",
         **kwargs
     )

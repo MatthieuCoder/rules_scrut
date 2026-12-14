@@ -73,6 +73,10 @@ scrut_test(
 Like so, our addition test will get exectued
 when doing `bazel test` on it.
 
+`scrut_test` runs its launcher on the Python 3.13 toolchain registered by
+`rules_scrut` with `configure_coverage_tool = True`, so `bazel coverage`
+works without the "runtime has no coverage_tool" warning.
+
 ### Aggregating scrut tests
 
 Bazel test targets tend to be pretty grannular,
