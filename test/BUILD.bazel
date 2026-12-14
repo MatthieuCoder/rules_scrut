@@ -41,6 +41,51 @@ scrut_test(
     data = [],
 )
 
+scrut_case(
+    name = "multiline_command",
+    description = "Check a multi-line command string",
+    command = "echo Foo\necho Bar",
+    output = "Foo\nBar",
+)
+
+scrut_test(
+    name = "multiline_command_test",
+    src = ":multiline_command",
+)
+
+scrut_case(
+    name = "command_array",
+    description = "Check a command array",
+    command = [
+        "echo Foo",
+        "echo Bar && \\",
+        "echo Baz",
+    ],
+    output = "Foo\nBar\nBaz",
+)
+
+scrut_test(
+    name = "command_array_test",
+    src = ":command_array",
+)
+
+scrut_case(
+    name = "heredoc_command",
+    description = "Check a heredoc command",
+    command = """cat > f.txt <<'EOF'
+Hello,
+
+world!
+EOF
+cat f.txt""",
+    output = "Hello,\n\nworld!",
+)
+
+scrut_test(
+    name = "heredoc_command_test",
+    src = ":heredoc_command",
+)
+
 scrut_emit(
     name = "emit_generated",
     srcs = [":all_generated", ":addition"],

@@ -194,7 +194,7 @@
   "moduleExtensions": {
     "//scrut:extensions.bzl%scrut": {
       "general": {
-        "bzlTransitiveDigest": "MP1cCeoSCRyS6mBiCy/59G9hM59dKQulprH0wFDcujg=",
+        "bzlTransitiveDigest": "cbt3vzobU0/QXWpjF5FEkr/ZKv6YXPGv3DqYuRrcsAk=",
         "usagesDigest": "9PkwkVskV3qgqGC+wrbwG54JEPaGKH8otR15JqDPq+4=",
         "recordedInputs": [],
         "generatedRepoSpecs": {

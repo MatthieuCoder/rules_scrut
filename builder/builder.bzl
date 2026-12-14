@@ -12,10 +12,9 @@ def _scrut_case_impl(ctx):
 
     A savoir, une description, une commande, ainsi qu'un code et retour attendu
     """
-    lines = [
-        ctx.attr.description,
-        "  $ " + ctx.attr.command,
-    ]
+    lines = [ctx.attr.description]
+    for i, line in enumerate(ctx.attr.commands):
+        lines.append(("  $ " if i == 0 else "  > ") + line)
     for line in ctx.attr.output.splitlines():
         lines.append("  " + line)
     if ctx.attr.return_code != 0:
@@ -25,15 +24,53 @@ def _scrut_case_impl(ctx):
     ctx.actions.write(output = out, content = "\n".join(lines) + "\n")
     return [DefaultInfo(files = depset([out]))]
 
-scrut_case = rule(
+_scrut_case = rule(
     implementation = _scrut_case_impl,
     attrs = {
         "description": attr.string(mandatory = True),
-        "command": attr.string(mandatory = True),
+        "commands": attr.string_list(mandatory = True),
         "output": attr.string(mandatory = True),
         "return_code": attr.int(default = 0),
     },
 )
+
+def _command_lines(command):
+    if type(command) == "list":
+        commands = command
+    elif type(command) == "string":
+        commands = [command]
+    else:
+        fail("scrut_case: 'command' must be a string or a list of strings, got {}".format(type(command)))
+
+    lines = []
+    for command in commands:
+        if type(command) != "string":
+            fail("scrut_case: command entries must be strings, got {}".format(type(command)))
+        lines.extend(command.splitlines())
+    if not lines:
+        fail("scrut_case: 'command' must not be empty")
+    return lines
+
+def scrut_case(name, description, command, output, return_code = 0, **kwargs):
+    """Génère un fichier de test scrut (.t) depuis Bazel
+
+    Args:
+        name: Nom de la cible et du fichier `.t` généré
+        description: Description du cas de test
+        command: Commande à exécuter, soit une chaîne (simple ou multi-ligne),
+            soit une liste de commandes/lignes
+        output: Sortie attendue de la commande
+        return_code: Code de retour attendu (défaut : 0)
+        **kwargs: Attributs supplémentaires de la règle
+    """
+    _scrut_case(
+        name = name,
+        description = description,
+        commands = _command_lines(command),
+        output = output,
+        return_code = return_code,
+        **kwargs
+    )
 
 def _scrut_aggregate_impl(ctx):
     """

@@ -31,6 +31,31 @@ Check that 1 + 1 is 2
   2
 ```
 
+`command` may also be a multi-line string or a list of commands/lines; every
+line after the first is emitted with scrut's continuation prefix (`> `):
+
+```bazel
+scrut_case(
+    name = "multi",
+    description = "Two commands",
+    command = [
+        "echo Foo",
+        "echo Bar",
+    ],
+    output = "Foo\nBar",
+)
+```
+
+Generates:
+
+```scrut
+Two commands
+  $ echo Foo
+  > echo Bar
+  Foo
+  Bar
+```
+
 ### Running scrut tests
 
 A scrut test file can be tested like so:
